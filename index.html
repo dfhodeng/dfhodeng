@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>《伤寒论》问诊辨证报告表单</title>
+  <style>
+    :root{--bg:#f7f3ea;--card:#fffdf8;--ink:#2d261f;--muted:#70675d;--brand:#7a3f18;--accent:#c58b3c;--line:#e7d9c4;--ok:#2f6f4e;--warn:#a05a00}*{box-sizing:border-box}body{margin:0;font-family:"Noto Serif SC","Songti SC",serif;background:linear-gradient(180deg,#fbf7ef,var(--bg));color:var(--ink);line-height:1.7}.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}header{padding:24px;border:1px solid var(--line);background:rgba(255,253,248,.86);border-radius:20px;box-shadow:0 8px 30px rgba(96,61,24,.08)}h1{margin:0 0 8px;font-size:clamp(26px,4vw,42px);color:var(--brand)}h2{margin:8px 0 14px;color:var(--brand)}.lead{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px rgba(96,61,24,.06)}fieldset{border:1px dashed var(--line);border-radius:14px;margin:0 0 14px;padding:14px}legend{font-weight:700;color:var(--brand);padding:0 8px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row.three{grid-template-columns:repeat(3,minmax(0,1fr))}label{display:block;font-weight:700;margin:8px 0 4px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:92px;resize:vertical}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.checks label{font-weight:400;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}.checks input{width:auto;margin-right:6px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--brand);color:white}button.secondary{background:#efe4d3;color:var(--brand)}.notice{padding:10px 12px;border-left:4px solid var(--warn);background:#fff7e8;border-radius:10px;color:#684018}.report{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:360px}.pill{display:inline-block;margin:4px 6px 4px 0;padding:4px 9px;border-radius:999px;background:#f4eadb;color:var(--brand);font-size:13px}.score{font-weight:700;color:var(--ok)}@media(max-width:900px){.grid,.row,.row.three,.checks{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>《伤寒论》问诊 · 六经辨证报告</h1>
+      <p class="lead">用于整理问诊信息，并结合《伤寒论》六经纲领与“上传知识库”文本生成辨证思路、方证提示和调护建议。结果仅供中医学习与病历整理参考，不能替代执业医师诊疗。</p>
+    </header>
+
+    <section class="grid">
+      <form id="caseForm" class="card">
+        <h2>一、问诊表单</h2>
+        <fieldset>
+          <legend>基本信息</legend>
+          <div class="row three">
+            <div><label>姓名/编号</label><input name="name" placeholder="如：张某 / Case-001"></div>
+            <div><label>年龄</label><input name="age" type="number" min="0" max="120"></div>
+            <div><label>性别</label><select name="sex"><option>未填写</option><option>男</option><option>女</option><option>其他</option></select></div>
+          </div>
+          <label>主诉</label><textarea name="chief" placeholder="主要不适、持续时间、诱因"></textarea>
+          <label>现病史与既往史</label><textarea name="history" placeholder="发病经过、治疗经过、基础疾病、过敏史、妊娠/哺乳等"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>寒热、汗出、疼痛</legend>
+          <div class="checks" data-group="symptoms">
+            <label><input type="checkbox" value="恶寒">恶寒</label><label><input type="checkbox" value="发热">发热</label>
+            <label><input type="checkbox" value="无汗">无汗</label><label><input type="checkbox" value="汗出">汗出</label>
+            <label><input type="checkbox" value="头项强痛">头项强痛</label><label><input type="checkbox" value="身痛骨节痛">身痛骨节痛</label>
+            <label><input type="checkbox" value="往来寒热">往来寒热</label><label><input type="checkbox" value="胸胁苦满">胸胁苦满</label>
+            <label><input type="checkbox" value="但热不寒">但热不寒</label><label><input type="checkbox" value="四肢厥冷">四肢厥冷</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>饮食、二便、神志睡眠</legend>
+          <div class="checks" data-group="symptoms">
+            <label><input type="checkbox" value="口渴喜冷饮">口渴喜冷饮</label><label><input type="checkbox" value="口不渴">口不渴</label>
+            <label><input type="checkbox" value="心烦">心烦</label><label><input type="checkbox" value="嗜睡但欲寐">嗜睡但欲寐</label>
+            <label><input type="checkbox" value="腹满便秘">腹满便秘</label><label><input type="checkbox" value="下利">下利</label>
+            <label><input type="checkbox" value="呕吐">呕吐</label><label><input type="checkbox" value="食欲差">食欲差</label>
+            <label><input type="checkbox" value="小便不利">小便不利</label><label><input type="checkbox" value="烦躁不得眠">烦躁不得眠</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>舌脉与补充</legend>
+          <div class="row">
+            <div><label>舌象</label><input name="tongue" placeholder="舌质、舌苔、津液"></div>
+            <div><label>脉象</label><input name="pulse" placeholder="浮、沉、迟、数、弦、细、微等"></div>
+          </div>
+          <label>腹诊/其他体征</label><textarea name="signs" placeholder="心下痞硬、少腹急结、腹痛拒按等"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>上传知识库内容</legend>
+          <p class="notice">可粘贴本次要参考的条文、讲义、医案或知识库摘要；系统会在报告中提取关键词并标注“知识库依据”。</p>
+          <textarea name="knowledge" id="knowledge" placeholder="粘贴上传知识库内容……"></textarea>
+          <input type="file" id="kbFile" accept=".txt,.md,.csv,.json" />
+        </fieldset>
+        <div class="actions">
+          <button type="button" id="generate">生成辨证报告</button>
+          <button type="reset" class="secondary">清空表单</button>
+          <button type="button" class="secondary" onclick="window.print()">打印/另存 PDF</button>
+        </div>
+      </form>
+
+      <aside class="card">
+        <h2>二、报告预览</h2>
+        <div id="badges"></div>
+        <div id="report" class="report">请填写左侧问诊信息后点击“生成辨证报告”。</div>
+      </aside>
+    </section>
+  </main>
+
+<script>
+const patterns = {
+  太阳: {keys:['恶寒','发热','头项强痛','无汗','汗出','身痛骨节痛','浮'], formula:'桂枝汤/麻黄汤类方证', note:'太阳病多见表证，纲领重在“脉浮、头项强痛而恶寒”。有汗偏中风，无汗身痛偏伤寒。'},
+  阳明: {keys:['但热不寒','口渴喜冷饮','腹满便秘','烦躁不得眠','数'], formula:'白虎汤/承气汤类方证', note:'阳明病多属里热或里实，辨清经证大热大渴与腑实潮热便秘。'},
+  少阳: {keys:['往来寒热','胸胁苦满','呕吐','食欲差','弦'], formula:'小柴胡汤类方证', note:'少阳为半表半里，常见往来寒热、胸胁苦满、默默不欲饮食、心烦喜呕。'},
+  太阴: {keys:['腹满','下利','食欲差','口不渴','迟'], formula:'理中汤/四逆辈加减思路', note:'太阴多属脾阳不足、寒湿内盛，以下利、腹满时痛、食不下为要点。'},
+  少阴: {keys:['嗜睡但欲寐','四肢厥冷','下利','脉微','微','细'], formula:'四逆汤/真武汤/黄连阿胶汤等需分寒化热化', note:'少阴重在心肾阳气或阴液亏损，“脉微细，但欲寐”是关键警讯。'},
+  厥阴: {keys:['四肢厥冷','口渴喜冷饮','呕吐','下利','心烦'], formula:'乌梅丸/当归四逆汤等按寒热错杂或厥逆辨', note:'厥阴常见寒热错杂、上热下寒、厥热胜复，需细辨寒热虚实。'}
+};
+function val(form,n){return new FormData(form).get(n)?.trim()||'未填写'}
+function checked(){return [...document.querySelectorAll('[data-group="symptoms"] input:checked')].map(i=>i.value)}
+function score(pattern, text, symptoms){return pattern.keys.reduce((s,k)=>s+(symptoms.includes(k)||text.includes(k)?1:0),0)}
+function extractKb(kb, words){if(!kb.trim()) return '未提供上传知识库内容。'; const sentences=kb.replace(/\n+/g,'。').split(/[。；;\n]/).filter(Boolean); const hits=sentences.filter(s=>words.some(w=>s.includes(w))).slice(0,5); return hits.length?hits.map((h,i)=>`${i+1}. ${h.trim()}`).join('\n'):'已提供知识库，但未检出与当前症候直接匹配的关键词，请人工复核。'}
+document.getElementById('kbFile').addEventListener('change', async e=>{const f=e.target.files[0]; if(f) document.getElementById('knowledge').value=await f.text();});
+document.getElementById('generate').addEventListener('click',()=>{
+  const form=document.getElementById('caseForm'), symptoms=checked();
+  const text=[...new FormData(form).values()].join(' ')+' '+symptoms.join(' ');
+  const ranked=Object.entries(patterns).map(([name,p])=>({name,...p,score:score(p,text,symptoms)})).sort((a,b)=>b.score-a.score);
+  const top=ranked[0], second=ranked[1];
+  const badges=document.getElementById('badges'); badges.innerHTML=ranked.filter(r=>r.score>0).map(r=>`<span class="pill">${r.name} <b>${r.score}</b></span>`).join('')||'<span class="pill">待辨</span>';
+  const kb=val(form,'knowledge'); const basis=extractKb(kb,[...symptoms, top.name, ...top.keys]);
+  const caution=(symptoms.includes('四肢厥冷')||text.includes('胸痛')||text.includes('昏迷')||text.includes('便血'))?'\n【风险提示】存在厥冷、胸痛、意识异常或出血等描述时，应优先排除急危重症并及时就医。':'';
+  document.getElementById('report').textContent=`《伤寒论》问诊辨证报告\n\n【基本信息】\n姓名/编号：${val(form,'name')}　年龄：${val(form,'age')}　性别：${val(form,'sex')}\n\n【主诉】\n${val(form,'chief')}\n\n【病史摘要】\n${val(form,'history')}\n\n【症候采集】\n${symptoms.length?symptoms.join('、'):'未勾选'}\n舌象：${val(form,'tongue')}\n脉象：${val(form,'pulse')}\n腹诊/其他：${val(form,'signs')}\n\n【六经辨证倾向】\n首要倾向：${top.score?top.name:'信息不足'}（匹配度：${top.score}）\n次要参考：${second.score?second.name+'（匹配度：'+second.score+'）':'暂无'}\n辨证说明：${top.score?top.note:'当前资料不足以形成明确六经归属，请补充寒热、汗出、口渴、二便、舌脉等信息。'}\n\n【方证提示】\n${top.score?top.formula:'暂不提示方证'}。需结合体质、兼证、禁忌、剂量与煎服法由专业医师判断。\n\n【知识库依据】\n${basis}\n\n【调护建议】\n1. 记录体温、汗出、二便、睡眠和服药反应，动态复诊。\n2. 外感表证慎避风寒，里热便秘注意补液与急症识别。\n3. 方药仅作学习提示，不建议自行抓药。${caution}`;
+});
+</script>
+</body>
+</html>
